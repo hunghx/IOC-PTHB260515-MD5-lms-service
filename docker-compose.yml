@@ -1,0 +1,18 @@
+services:
+  backend:
+    image: app-backend
+    env_file:
+      - .env.backend
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  frontend:
+    image: app-frontend
+    env_file:
+      - .env.frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
