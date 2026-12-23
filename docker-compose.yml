@@ -1,18 +1,25 @@
 services:
   backend:
-    image: app-backend
+    image: ghcr.io/hunghx/app-backend:1.0
+    pull_policy: always
     env_file:
       - .env.backend
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - course-data:/data
     restart: unless-stopped
 
   frontend:
-    image: app-frontend
+    image: ghcr.io/hunghx/app-frontend@sha256:28cfe7db62df2ef5fb10a99577976c3ffdf5d5d9cb03a7c1bff0911ff1059ac5
+    pull_policy: always
     env_file:
       - .env.frontend
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       - backend
     restart: unless-stopped
+
+volumes:
+  course-data:
