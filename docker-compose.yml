@@ -1,6 +1,6 @@
 services:
   backend:
-    image: ghcr.io/hunghx/app-backend:1.0
+    image: ghcr.io/hunghx/app-backend:latest
     pull_policy: always
     env_file:
       - .env.backend
@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: ghcr.io/hunghx/app-frontend@sha256:28cfe7db62df2ef5fb10a99577976c3ffdf5d5d9cb03a7c1bff0911ff1059ac5
+    image: ghcr.io/hunghx/app-frontend:latest
     pull_policy: always
     env_file:
       - .env.frontend
